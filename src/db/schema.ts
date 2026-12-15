@@ -34,11 +34,6 @@ export const testimonials = pgTable("testimonials", {
   content: text("content").notNull(),
   rating: integer("rating").notNull().default(5),
   avatarUrl: text("avatar_url"),
-  approved: boolean("approved").notNull().default(true),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-});
-
-export const profileViews = pgTable("profile_views", {
-  id: serial("id").primaryKey(),
+  approved: boolean("approved").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

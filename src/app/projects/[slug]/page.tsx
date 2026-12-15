@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -100,9 +101,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <div className="flex items-center gap-4">
             {project.icon && (
-              <img
+              <Image
                 src={project.icon}
                 alt={`${project.title} icon`}
+                width={64}
+                height={64}
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-white/10 shrink-0"
               />
             )}
@@ -157,11 +160,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Cover visual */}
         <figure className="mt-10">
-          <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl">
-            <img
+          <div className="relative aspect-[16/9] max-h-[540px] w-full rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl">
+            <Image
               src={project.image}
               alt={`${project.title} — ${project.subtitle}`}
-              className="w-full aspect-[16/9] max-h-[540px] object-cover"
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-transparent pointer-events-none" />
           </div>
