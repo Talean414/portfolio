@@ -116,9 +116,15 @@ export async function POST(req: Request) {
       { status: 201 }
     );
   } catch (err) {
-    console.error("Contact POST error", err);
+    console.error("Contact POST error:", err);
+    const devHint =
+      process.env.NODE_ENV !== "production" && err instanceof Error
+        ? ` (${err.message})`
+        : "";
     return NextResponse.json(
-      { error: "Could not save message right now — please email josephngige411@gmail.com directly." },
+      {
+        error: `Could not save message right now${devHint} — please email josephngige411@gmail.com directly.`,
+      },
       { status: 500 }
     );
   }

@@ -11,7 +11,13 @@ export async function GET() {
   try {
     await db.execute(sql`select 1`);
     return Response.json({ ok: true, database: "connected" });
-  } catch {
-    return Response.json({ ok: true, database: "unreachable" });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : "Unknown database error";
+    console.error("[health] PostgreSQL check failed:", detail);
+    return Response.json({
+      ok: false,
+      database: "unreachable",
+      ...(process.env.NODE_ENV !== "production" ? { detail } : {}),
+    });
   }
 }
