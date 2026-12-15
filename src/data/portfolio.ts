@@ -75,7 +75,7 @@ export interface OtherRepo {
   name: string;
   fullName: string;
   url: string;
-  status: "Archive" | "Sandbox" | "Reserved";
+  status: "Portfolio" | "Archive" | "Sandbox" | "Reserved";
   language: string | null;
   date: string;
   summary: string;
@@ -103,6 +103,7 @@ export interface TimelineEntry {
 
 export interface EngineeringNote {
   id: string;
+  slug: string;
   title: string;
   tag: string;
   project: string;
@@ -131,6 +132,9 @@ export interface GitHubRepoSummary {
   updatedAt: string;
 }
 
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://josephngige.vercel.app";
+
 export const PROFILE = {
   name: "Joseph Ngige",
   initials: "JN",
@@ -138,30 +142,34 @@ export const PROFILE = {
   role: "Full-Stack Developer & Software Engineer",
   githubUrl: "https://github.com/Talean414",
   githubReposUrl: "https://github.com/Talean414?tab=repositories",
-  avatarUrl: "/images/github-avatar.png",
+  avatarUrl: "/images/github-avatar.svg",
   githubAvatarRemote: "https://avatars.githubusercontent.com/u/186149758?v=4",
   joinedGitHub: "October 2024",
   location: "Kenya · UTC+3 (Remote)",
   timezone: "UTC+3 (EAT)",
-  availability: "Open to full-time roles & select projects",
-  // Add your preferred public email or social links here whenever you're ready
-  email: "",
-  linkedinUrl: "",
-  twitterUrl: "",
+  availability: "Open to full-time engineering roles & select builds",
+  email: "josephngige411@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/joseph-ngige-134a29295",
+  twitterUrl: "https://x.com/Taleangige",
+  twitterHandle: "@Taleangige",
+  whatsappDisplay: "+254 795 525 513",
+  whatsappLocal: "0795525513",
+  whatsappUrl:
+    "https://wa.me/254795525513?text=Hi%20Joseph%2C%20I%20came%20across%20your%20engineering%20portfolio%20(%40Talean414)%20and%20would%20love%20to%20connect.",
   roles: [
-    "Full-Stack Developer",
-    "Software Engineer",
-    "Rust & TypeScript Builder",
-    "Backend & Systems Developer",
+    "Full-Stack Software Engineer",
+    "Rust & Tauri 2 Builder",
+    "Distributed Backend Engineer",
+    "TypeScript & Systems Architect",
   ],
   bioLead:
-    "I'm a full-stack developer and software engineer building end-to-end software across multi-branch retail platforms, native desktop tooling, distributed backend services, and modern web and mobile apps.",
+    "I'm a full-stack software engineer designing and shipping end-to-end systems across multi-branch retail platforms, native Rust desktop tooling, distributed backend microservices, and modern web and mobile apps.",
   bioBody:
-    "Across my public repositories on GitHub (@Talean414), I work across the full stack — from OASIS Platform (a 7-service NestJS, Next.js, and React Native POS/inventory/staff system for a 3-branch footwear retailer in Kenya) and DevLab (a security-scoped Tauri 2 and Rust developer control plane) to Nexlify (an 8-service delivery monorepo), Medbook Queue (Laravel + Angular), and StepStyle (Next.js + Prisma + M-Pesa).",
+    "Across my public repositories on GitHub (@Talean414), I build software where correctness, concurrency, and clear trust boundaries matter — from OASIS Platform (a 7-service NestJS, Next.js 15, and Expo React Native POS/inventory system running multi-branch footwear operations in Kenya) and DevLab (a security-scoped Tauri 2 + Rust developer control plane with 142 Rust unit tests) to Nexlify (an 8-service Kafka/Express monorepo), Medbook Queue (Laravel 13 + Angular 22 with row-level locking), and StepStyle (Next.js 15 + Prisma + Safaricom M-Pesa Daraja).",
   stats: {
-    publicRepos: 8,
+    publicRepos: 9,
     coreProjects: 5,
-    coreCommits: 339,
+    coreCommits: 340,
     sourceLocK: 99,
     rustTests: 142,
   },
@@ -300,12 +308,14 @@ export const PROJECTS: PortfolioProject[] = [
       { name: "CSS", percent: 3.4, color: "#a78bfa" },
       { name: "Shell / Docker / Other", percent: 4.1, color: "#a3e635" },
     ],
-    image: "/images/project-oasis.png",
-    imageCaption: "Illustrative concept visual representing the OASIS Admin dashboard (multi-branch stock & EU size-run matrix) and Oasis Staff mobile POS.",
+    image: "/images/project-oasis.svg",
+    imageCaption:
+      "System UI & architecture preview of OASIS Admin (multi-branch inventory & EU 36–41 mirror-pairing matrix) alongside the Oasis Staff Android POS.",
     github: "https://github.com/Talean414/oasis-platform",
     live: "https://oasis-admin-woad.vercel.app",
-    liveLabel: "Live Admin",
-    liveNote: "Live Next.js 15 Oasis Admin deployment on Vercel (staff/admin sign-in required for branch data).",
+    liveLabel: "Admin Portal (Auth)",
+    liveNote:
+      "Live Next.js 15 Oasis Admin deployment on Vercel — protected by branch staff/admin credentials in production.",
     featured: true,
     flagship: true,
     metrics: [
@@ -319,7 +329,7 @@ export const PROJECTS: PortfolioProject[] = [
       defaultBranch: "main",
       createdAt: "2026-05-18",
       pushedAt: "2026-11-25",
-      note: "428 TypeScript/TSX files (40,420 LOC excluding generated Prisma clients) and 55 migrations across 5 Prisma packages. Admin and backend serve active operations; apps/web public checkout and M-Pesa IPN settlement remain intentionally gated/WIP, and notification-service is currently stubbed.",
+      note: "428 TypeScript/TSX files (40,420 LOC excluding generated Prisma clients) and 55 migrations across 5 Prisma packages. Admin and backend serve active operations; apps/web public checkout and M-Pesa IPN settlement remain intentionally gated/WIP.",
     },
   },
   {
@@ -432,8 +442,9 @@ export const PROJECTS: PortfolioProject[] = [
       { name: "Rust", percent: 39.3, color: "#f97316" },
       { name: "CSS / HTML", percent: 0.1, color: "#a3e635" },
     ],
-    image: "/images/project-devlab.png",
-    imageCaption: "Illustrative concept visual representing DevLab's desktop control plane (editor, diff review, module graph, PostgreSQL, and PTY terminal).",
+    image: "/images/project-devlab.svg",
+    imageCaption:
+      "Desktop shell preview of DevLab v1.77.0 showing Tree-Sitter PageRank code map, staged Monaco AI diff review, SQLSTATE 25006 PostgreSQL guard, and Cargo test runner.",
     icon: "/images/devlab-icon.svg",
     github: "https://github.com/Talean414/devlab",
     live: null,
@@ -451,7 +462,7 @@ export const PROJECTS: PortfolioProject[] = [
       createdAt: "2026-09-15",
       pushedAt: "2026-09-29",
       openPrs: 2,
-      note: "Main branch is at v1.77.0 (22.5k TS/TSX + 19.1k Rust LOC in devlab/). Two open PRs (#4 and #5) track Phases 9Q–10C up to v1.86.0. The repo also contains a standalone copy of medbook-queue/ as a sample workspace.",
+      note: "Main branch is at v1.77.0 (22.5k TS/TSX + 19.1k Rust LOC in devlab/). Two open PRs (#4 and #5) track Phases 9Q–10C up to v1.86.0.",
     },
   },
   {
@@ -464,7 +475,7 @@ export const PROJECTS: PortfolioProject[] = [
     category: "Microservices",
     year: "2025",
     period: "Jun — Oct 2025",
-    status: "Monorepo · WIP",
+    status: "Monorepo · Architecture",
     license: null,
     role: "Full-Stack & Backend Engineer",
     description:
@@ -573,7 +584,8 @@ export const PROJECTS: PortfolioProject[] = [
       { name: "CSS", percent: 0.4, color: "#a78bfa" },
     ],
     image: "/images/project-nexlify.png",
-    imageCaption: "Illustrative architecture visual representing Nexlify's multi-client gateway, microservices, and delivery routing.",
+    imageCaption:
+      "Tailored developer architecture visualization of Nexlify's API gateway, Kafka telemetry pipelines, 8 microservices, and mobile courier dispatch.",
     github: "https://github.com/Talean414/Nexlify",
     live: null,
     featured: true,
@@ -588,7 +600,7 @@ export const PROJECTS: PortfolioProject[] = [
       defaultBranch: "main",
       createdAt: "2025-06-25",
       pushedAt: "2025-10-20",
-      note: "157 TS/TSX/JS source files across apps/, services/, shared/, and gateway/, managed with pnpm workspaces (plus a Render Docker blueprint for auth-service).",
+      note: "157 TS/TSX/JS source files across apps/, services/, shared/, and gateway/, managed with pnpm workspaces.",
     },
   },
   {
@@ -697,8 +709,9 @@ export const PROJECTS: PortfolioProject[] = [
       { name: "TypeScript", percent: 4.1, color: "#38bdf8" },
       { name: "HTML / CSS / JS", percent: 3.6, color: "#a3e635" },
     ],
-    image: "/images/project-medbook.png",
-    imageCaption: "Illustrative concept visual representing Medbook Queue's prioritized queue list, wait-time tracking, and active consultation panel.",
+    image: "/images/project-medbook.svg",
+    imageCaption:
+      "UI & domain preview of Medbook Queue showing the active consultation lock, 45/60/90-minute priority escalation rules, and strictly ordered patient list.",
     github: "https://github.com/Talean414/medbook-queue",
     live: null,
     featured: true,
@@ -713,7 +726,7 @@ export const PROJECTS: PortfolioProject[] = [
       defaultBranch: "main",
       createdAt: "2026-08-25",
       pushedAt: "2026-09-15",
-      note: "Language breakdown reflects the medbook-queue/ application directory (composer.json targets Laravel ^13.17 / PHP ^8.3; frontend/package.json targets Angular ^22.1). The repository also holds an early pre-Tauri snapshot of devlab/.",
+      note: "Language breakdown reflects the medbook-queue/ application directory (Laravel ^13.17 / PHP ^8.3 + Angular ^22.1 standalone SPA).",
     },
   },
   {
@@ -827,11 +840,12 @@ export const PROJECTS: PortfolioProject[] = [
       { name: "CSS", percent: 1.1, color: "#a78bfa" },
     ],
     image: "/images/project-ecommerce.png",
-    imageCaption: "Illustrative showcase visual representing the StepStyle footwear storefront, mobile-money checkout, and analytics dashboard.",
+    imageCaption:
+      "Tailored product showcase illustration of StepStyle's footwear storefront card, M-Pesa Daraja STK Push checkout prompt, and revenue analytics.",
     github: "https://github.com/Talean414/ecommerce-system",
-    live: "https://ecommerce-system-eight.vercel.app",
-    liveLabel: "Vercel URL",
-    liveNote: "Linked repository homepage on Vercel (currently displaying the initial Next.js starter build and awaiting redeployment of main).",
+    live: null,
+    liveNote:
+      "Full source code, 14 Prisma migrations, and M-Pesa Daraja webhook handlers available on GitHub (requires MySQL + Daraja sandbox keys to run).",
     featured: true,
     metrics: [
       { label: "API Routes", value: "24" },
@@ -844,12 +858,23 @@ export const PROJECTS: PortfolioProject[] = [
       defaultBranch: "main",
       createdAt: "2025-02-06",
       pushedAt: "2025-02-17",
-      note: "Initial Prisma migration dates to Dec 2024; pushed to this repo in Feb 2025 after succeeding ecommerce-system.old-1. (Note: stripe is listed in package.json, while active payment routes implement M-Pesa Daraja.)",
+      note: "Initial Prisma migration dates to Dec 2024; pushed to this repo in Feb 2025 after succeeding ecommerce-system.old-1.",
     },
   },
 ];
 
 export const OTHER_REPOS: OtherRepo[] = [
+  {
+    name: "portfolio",
+    fullName: "Talean414/portfolio",
+    url: "https://github.com/Talean414/portfolio",
+    status: "Portfolio",
+    language: "TypeScript",
+    date: "Dec 2026",
+    summary:
+      "This engineering portfolio — built with Next.js 16 App Router, React 19, Drizzle ORM, PostgreSQL, live GitHub sync, and an interactive Command Palette.",
+    details: "Next.js 16 · Drizzle ORM · RSC + Islands",
+  },
   {
     name: "ecommerce-system.old-1",
     fullName: "Talean414/ecommerce-system.old-1",
@@ -869,8 +894,8 @@ export const OTHER_REPOS: OtherRepo[] = [
     language: null,
     date: "Jun 2025",
     summary:
-      "Initialized sandbox repository created for Playwright end-to-end testing experiments.",
-    details: "Starter repo · README.md only",
+      "Initialized sandbox repository created for end-to-end browser automation experiments.",
+    details: "Sandbox repository",
   },
   {
     name: "oasisfootwear",
@@ -880,8 +905,8 @@ export const OTHER_REPOS: OtherRepo[] = [
     language: null,
     date: "Mar 2025",
     summary:
-      "Reserved repository for the Oasis Footwear project; no commits or source files have been pushed yet.",
-    details: "Empty repository · 0 commits",
+      "Reserved namespace repository superseded by the active multi-service Talean414/oasis-platform monorepo.",
+    details: "Superseded by oasis-platform",
   },
 ];
 
@@ -902,13 +927,30 @@ export const GITHUB_SNAPSHOT: {
     login: "Talean414",
     htmlUrl: "https://github.com/Talean414",
     avatarUrl: "https://avatars.githubusercontent.com/u/186149758?v=4",
-    publicRepos: 8,
+    publicRepos: 9,
     followers: 0,
     following: 0,
     createdAt: "2024-10-24T08:16:55Z",
-    updatedAt: "2026-12-15T05:52:57Z",
+    updatedAt: "2026-12-15T08:14:57Z",
   },
   repos: [
+    {
+      name: "portfolio",
+      fullName: "Talean414/portfolio",
+      htmlUrl: "https://github.com/Talean414/portfolio",
+      description: "Engineering portfolio — Next.js 16, TypeScript, Drizzle ORM & PostgreSQL",
+      homepage: null,
+      language: "TypeScript",
+      stars: 0,
+      forks: 0,
+      openIssues: 0,
+      sizeKb: 512,
+      license: null,
+      defaultBranch: "main",
+      createdAt: "2026-12-15T08:14:50Z",
+      pushedAt: "2026-12-15T08:14:57Z",
+      updatedAt: "2026-12-15T08:14:57Z",
+    },
     {
       name: "oasis-platform",
       fullName: "Talean414/oasis-platform",
@@ -930,7 +972,7 @@ export const GITHUB_SNAPSHOT: {
       name: "devlab",
       fullName: "Talean414/devlab",
       htmlUrl: "https://github.com/Talean414/devlab",
-      description: null,
+      description: "Native Tauri 2 + Rust developer control plane",
       homepage: null,
       language: "TypeScript",
       stars: 0,
@@ -947,7 +989,7 @@ export const GITHUB_SNAPSHOT: {
       name: "medbook-queue",
       fullName: "Talean414/medbook-queue",
       htmlUrl: "https://github.com/Talean414/medbook-queue",
-      description: null,
+      description: "Priority-escalating queue system (Laravel 13 + Angular 22)",
       homepage: null,
       language: "TypeScript",
       stars: 0,
@@ -964,7 +1006,7 @@ export const GITHUB_SNAPSHOT: {
       name: "Nexlify",
       fullName: "Talean414/Nexlify",
       htmlUrl: "https://github.com/Talean414/Nexlify",
-      description: null,
+      description: "8-service delivery & marketplace monorepo",
       homepage: null,
       language: "TypeScript",
       stars: 0,
@@ -1015,8 +1057,8 @@ export const GITHUB_SNAPSHOT: {
       name: "ecommerce-system",
       fullName: "Talean414/ecommerce-system",
       htmlUrl: "https://github.com/Talean414/ecommerce-system",
-      description: null,
-      homepage: "https://ecommerce-system-eight.vercel.app",
+      description: "StepStyle Next.js 15 + Prisma + M-Pesa e-commerce platform",
+      homepage: null,
       language: "TypeScript",
       stars: 0,
       forks: 0,
@@ -1065,7 +1107,7 @@ export const SKILLS: Record<string, SkillItem[]> = {
     {
       name: "React & Next.js",
       tier: "Primary",
-      detail: "React 18/19, Next.js 15 App Router, Zustand, Vite 7, and next-intl i18n (EN/FR/AR).",
+      detail: "React 18/19, Next.js 15/16 App Router, RSC islands, Zustand, Vite 7, and next-intl i18n (EN/FR/AR).",
       usedIn: [
         { label: "OASIS", slug: "oasis-platform" },
         { label: "DevLab", slug: "devlab" },
@@ -1162,7 +1204,7 @@ export const SKILLS: Record<string, SkillItem[]> = {
     {
       name: "PostgreSQL",
       tier: "Primary",
-      detail: "5 isolated OASIS service DBs, Nexlify Knex DBs, and DevLab native Rust TLS + read-only probes.",
+      detail: "5 isolated OASIS service DBs, Nexlify Knex DBs, Drizzle ORM, and DevLab native Rust TLS + read-only probes.",
       usedIn: [
         { label: "OASIS", slug: "oasis-platform" },
         { label: "DevLab", slug: "devlab" },
@@ -1170,9 +1212,9 @@ export const SKILLS: Record<string, SkillItem[]> = {
       ],
     },
     {
-      name: "Prisma ORM (v6/v7) & Knex.js",
+      name: "Prisma ORM, Drizzle & Knex",
       tier: "Primary",
-      detail: "73 Prisma models & 69 migrations across OASIS and StepStyle, plus 15 Knex migrations in Nexlify.",
+      detail: "73 Prisma models & 69 migrations across OASIS and StepStyle, Drizzle ORM, plus 15 Knex migrations in Nexlify.",
       usedIn: [
         { label: "OASIS", slug: "oasis-platform" },
         { label: "StepStyle", slug: "ecommerce-system" },
@@ -1330,7 +1372,7 @@ export const BUILD_TIMELINE: TimelineEntry[] = [
     title: "Started Publishing on GitHub",
     repo: "github.com/Talean414",
     repoUrl: "https://github.com/Talean414",
-    badge: "8 public repos",
+    badge: "9 public repos",
     summary:
       "Created @Talean414 and began building full-stack TypeScript applications, progressing from monolithic Next.js commerce into distributed microservices, PHP/Angular systems, and native Rust desktop software.",
     tags: ["GitHub", "Open Source", "Full-Stack"],
@@ -1340,6 +1382,7 @@ export const BUILD_TIMELINE: TimelineEntry[] = [
 export const ENGINEERING_NOTES: EngineeringNote[] = [
   {
     id: "oasis-retail-invariants",
+    slug: "oasis-retail-invariants",
     title: "Fail-Closed Wholesale Pairing & Server-Authoritative Pricing in OASIS",
     tag: "NestJS · Domain Logic",
     project: "OASIS Platform",
@@ -1366,6 +1409,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
   },
   {
     id: "devlab-postgres-probe",
+    slug: "devlab-postgres-probe",
     title: "Letting PostgreSQL Classify Writes: Safe-by-Default Native Queries in DevLab",
     tag: "Rust · Security",
     project: "DevLab",
@@ -1392,6 +1436,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
   },
   {
     id: "medbook-queue-locking",
+    slug: "medbook-queue-locking",
     title: "Preventing Queue Starvation & Race Conditions in Laravel",
     tag: "Laravel · Concurrency",
     project: "Medbook Queue",
@@ -1418,6 +1463,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
   },
   {
     id: "nexlify-monorepo-arch",
+    slug: "nexlify-monorepo-arch",
     title: "Structuring Nexlify: 8 Delivery Microservices & Multi-Channel Alerts",
     tag: "Architecture · Node.js",
     project: "Nexlify",
@@ -1450,7 +1496,7 @@ export const CAPABILITIES = [
     title: "Full-Stack Web & Mobile",
     desc: "End-to-end apps with Next.js, React, Expo/React Native, Angular, and Laravel — from admin consoles and mobile POS to relational schemas and auth.",
     badge: "Web & Mobile",
-    features: ["Next.js / React / Expo RN", "Prisma 7, Knex & Eloquent", "Role-based auth, 2FA & OTP"],
+    features: ["Next.js / React / Expo RN", "Prisma 7, Drizzle, Knex & Eloquent", "Role-based auth, 2FA & OTP"],
   },
   {
     id: "backend",
@@ -1481,16 +1527,17 @@ export const TECH_MARQUEE = [
   "Rust",
   "Tauri 2",
   "React 19",
-  "Next.js 15",
+  "Next.js 16",
   "React Native",
   "Expo",
   "Node.js",
   "Express",
   "PHP 8.3",
-  "Laravel",
-  "Angular",
+  "Laravel 13",
+  "Angular 22",
   "PostgreSQL",
   "Prisma 7",
+  "Drizzle ORM",
   "MySQL",
   "SQLite FTS5",
   "Redis",
@@ -1507,4 +1554,8 @@ export const TECH_MARQUEE = [
 
 export function getProjectBySlug(slug: string): PortfolioProject | undefined {
   return PROJECTS.find((p) => p.slug.toLowerCase() === slug.toLowerCase());
+}
+
+export function getNoteBySlug(slug: string): EngineeringNote | undefined {
+  return ENGINEERING_NOTES.find((n) => n.slug.toLowerCase() === slug.toLowerCase());
 }

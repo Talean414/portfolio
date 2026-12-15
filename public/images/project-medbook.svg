@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#09090b"/>
+      <stop offset="1" stop-color="#13111c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#mbg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.035">
+    <path d="M0 96h1200M0 192h1200M0 288h1200M0 384h1200M0 480h1200M0 576h1200"/>
+    <path d="M150 0v675M300 0v675M450 0v675M600 0v675M750 0v675M900 0v675M1050 0v675"/>
+  </g>
+
+  <!-- Main Angular 22 + Laravel 13 Queue Board -->
+  <rect x="48" y="44" width="1104" height="587" rx="24" fill="#121217" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect x="48" y="44" width="1104" height="52" rx="24" fill="#18181f"/>
+  <circle cx="78" cy="70" r="6" fill="#ef4444"/>
+  <circle cx="98" cy="70" r="6" fill="#eab308"/>
+  <circle cx="118" cy="70" r="6" fill="#22c55e"/>
+  <text x="146" y="75" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#fafafa">Medbook Queue · Laravel 13 + Angular 22 Priority Escalation Board</text>
+  <rect x="900" y="56" width="228" height="26" rx="13" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-opacity="0.4"/>
+  <text x="1014" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#ddd6fe">DB::transaction + lockForUpdate()</text>
+
+  <!-- Left: Active Consultation (Single Active Invariant) -->
+  <g transform="translate(78, 122)">
+    <rect width="360" height="236" rx="18" fill="#09090b" stroke="#a3e635" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="20" width="138" height="24" rx="12" fill="#a3e635" fill-opacity="0.18"/>
+    <text x="89" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#a3e635">● BEING SERVED (1/1)</text>
+    <text x="20" y="78" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#fafafa">Amina Ochieng</text>
+    <text x="20" y="104" font-family="system-ui, sans-serif" font-size="13" fill="#a1a1aa">Triage &amp; Specialist Consultation · ID #104</text>
+    <text x="20" y="142" font-family="ui-monospace, monospace" font-size="12" fill="#f43f5e">Effective: EMERGENCY (Escalated @ 45m)</text>
+    <rect x="20" y="172" width="154" height="42" rx="10" fill="#a3e635"/>
+    <text x="97" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#09090b">Complete Visit</text>
+    <rect x="186" y="172" width="154" height="42" rx="10" fill="#18181b" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="263" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e4e4e7">Return to Waiting</text>
+
+    <!-- Escalation Rules Card -->
+    <rect y="256" width="360" height="224" rx="18" fill="#09090b" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="20" y="288" font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#a78bfa">DETERMINISTIC ESCALATION ENGINE</text>
+    <g transform="translate(20, 308)" font-family="ui-monospace, monospace" font-size="12">
+      <text y="18" fill="#e4e4e7">Normal   → Priority  (≥ 60 min)</text>
+      <text y="44" fill="#f43f5e">Normal   → Emergency (≥ 90 min)</text>
+      <text y="70" fill="#f43f5e">Priority → Emergency (≥ 45 min)</text>
+      <line x1="0" y1="90" x2="320" y2="90" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text y="114" fill="#a3e635" font-size="11">Tie-Breaker Comparator:</text>
+      <text y="136" fill="#a1a1aa" font-size="11">1. effective_priority DESC</text>
+      <text y="156" fill="#a1a1aa" font-size="11">2. original_arrival_time ASC</text>
+    </g>
+  </g>
+
+  <!-- Right: Strictly Ordered Waiting Queue -->
+  <g transform="translate(466, 122)">
+    <rect width="656" height="480" rx="18" fill="#09090b" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="24" y="36" font-family="system-ui, sans-serif" font-weight="800" font-size="16" fill="#fafafa">Live Prioritized Waiting Queue (GET /api/queue)</text>
+    <text x="468" y="36" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">HTTP 422 race-lock active</text>
+
+    <!-- Row 1 -->
+    <g transform="translate(24, 58)">
+      <rect width="608" height="86" rx="14" fill="#18181b" stroke="#f43f5e" stroke-opacity="0.45"/>
+      <rect x="18" y="18" width="108" height="24" rx="12" fill="#f43f5e" fill-opacity="0.2"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#fda4af">EMERGENCY</text>
+      <text x="140" y="35" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#fafafa">David Mwangi · #101</text>
+      <text x="140" y="62" font-family="ui-monospace, monospace" font-size="12" fill="#a1a1aa">Orig: Normal · Waited 94m → Auto-escalated ≥90m</text>
+      <text x="520" y="48" font-family="ui-monospace, monospace" font-weight="800" font-size="18" fill="#fda4af">94 min</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(24, 158)">
+      <rect width="608" height="86" rx="14" fill="#18181b" stroke="#f43f5e" stroke-opacity="0.35"/>
+      <rect x="18" y="18" width="108" height="24" rx="12" fill="#f43f5e" fill-opacity="0.2"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#fda4af">EMERGENCY</text>
+      <text x="140" y="35" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#fafafa">Grace Wanjiku · #106</text>
+      <text x="140" y="62" font-family="ui-monospace, monospace" font-size="12" fill="#a1a1aa">Orig: Priority · Waited 49m → Auto-escalated ≥45m</text>
+      <text x="520" y="48" font-family="ui-monospace, monospace" font-weight="800" font-size="18" fill="#fda4af">49 min</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(24, 258)">
+      <rect width="608" height="86" rx="14" fill="#18181b" stroke="#facc15" stroke-opacity="0.35"/>
+      <rect x="18" y="18" width="108" height="24" rx="12" fill="#facc15" fill-opacity="0.18"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#fde047">PRIORITY</text>
+      <text x="140" y="35" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#fafafa">Brian Otieno · #103</text>
+      <text x="140" y="62" font-family="ui-monospace, monospace" font-size="12" fill="#a1a1aa">Orig: Normal · Waited 64m → Auto-escalated ≥60m</text>
+      <text x="520" y="48" font-family="ui-monospace, monospace" font-weight="800" font-size="18" fill="#fde047">64 min</text>
+    </g>
+
+    <!-- Row 4 -->
+    <g transform="translate(24, 358)">
+      <rect width="608" height="86" rx="14" fill="#18181b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect x="18" y="18" width="108" height="24" rx="12" fill="#38bdf8" fill-opacity="0.15"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#7dd3fc">NORMAL</text>
+      <text x="140" y="35" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#fafafa">Kevin Kiprop · #109</text>
+      <text x="140" y="62" font-family="ui-monospace, monospace" font-size="12" fill="#a1a1aa">Orig: Normal · Waited 18m · Escalates in 42m</text>
+      <text x="520" y="48" font-family="ui-monospace, monospace" font-weight="800" font-size="18" fill="#e4e4e7">18 min</text>
+    </g>
+  </g>
+</svg>

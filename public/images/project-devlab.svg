@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="dbg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07090f"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="dacc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a3e635"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#dbg)"/>
+  <!-- Native Tauri 2 Desktop Window -->
+  <rect x="36" y="34" width="1128" height="607" rx="20" fill="#0d1117" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="36" y="34" width="1128" height="44" rx="20" fill="#161b22"/>
+  <circle cx="64" cy="56" r="6" fill="#ef4444"/>
+  <circle cx="84" cy="56" r="6" fill="#eab308"/>
+  <circle cx="104" cy="56" r="6" fill="#22c55e"/>
+  <text x="132" y="61" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#e6edf3">DevLab v1.77.0 — Native Tauri 2 + Rust Control Plane</text>
+  <rect x="942" y="44" width="204" height="24" rx="12" fill="#f97316" fill-opacity="0.15" stroke="#f97316" stroke-opacity="0.45"/>
+  <text x="1044" y="60" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#fdba74">Rust IPC · Keyring · MIT</text>
+
+  <!-- Left Activity Rail + Tree-Sitter Code Map -->
+  <rect x="36" y="78" width="244" height="563" fill="#090d13" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="56" y="108" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#22d3ee">TREE-SITTER PAGERANK MAP</text>
+  <g transform="translate(56, 126)" font-family="ui-monospace, monospace" font-size="12">
+    <rect width="204" height="30" rx="7" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.35"/>
+    <text x="10" y="20" fill="#67e8f9">src-tauri/src/postgres.rs</text>
+    <text x="10" y="50" fill="#9ca3af">src-tauri/src/workspace.rs</text>
+    <text x="10" y="76" fill="#9ca3af">src-tauri/src/search_index.rs</text>
+    <text x="10" y="102" fill="#9ca3af">src-tauri/src/ai_stream.rs</text>
+    <text x="10" y="128" fill="#9ca3af">src-tauri/src/code_graph.rs</text>
+    <text x="10" y="154" fill="#9ca3af">src-tauri/src/terminal.rs</text>
+    <text x="10" y="180" fill="#9ca3af">src-tauri/src/test_runner.rs</text>
+  </g>
+
+  <rect x="52" y="340" width="212" height="132" rx="12" fill="#111827" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="66" y="364" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#a3e635">HYBRID RRF SEARCH</text>
+  <text x="66" y="388" font-family="ui-monospace, monospace" font-size="11" fill="#d1d5db">SQLite FTS5 (BM25)</text>
+  <text x="66" y="408" font-family="ui-monospace, monospace" font-size="11" fill="#d1d5db">+ Loopback Ollama Embed</text>
+  <text x="66" y="432" font-family="ui-monospace, monospace" font-size="10" fill="#22d3ee">5 AST Grammars Compiled</text>
+  <text x="66" y="452" font-family="ui-monospace, monospace" font-size="10" fill="#9ca3af">TS · JS · Rust · Py · Go</text>
+
+  <rect x="52" y="488" width="212" height="132" rx="12" fill="#111827" stroke="#f97316" stroke-opacity="0.3"/>
+  <text x="66" y="512" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#fb923c">SECURITY BOUNDARY</text>
+  <text x="66" y="536" font-family="ui-monospace, monospace" font-size="10" fill="#d1d5db">✓ Canonical root lock</text>
+  <text x="66" y="556" font-family="ui-monospace, monospace" font-size="10" fill="#d1d5db">✓ Symlink traversal block</text>
+  <text x="66" y="576" font-family="ui-monospace, monospace" font-size="10" fill="#d1d5db">✓ OS Keychain + zeroize</text>
+  <text x="66" y="596" font-family="ui-monospace, monospace" font-size="10" fill="#a3e635">✓ 142/142 Rust tests pass</text>
+
+  <!-- Center Monaco Reviewed AI Diff Editor -->
+  <g transform="translate(296, 94)">
+    <rect width="532" height="328" rx="14" fill="#090d13" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#fafafa">Monaco Staged AI Draft · In-Memory Diff Review</text>
+    <rect x="372" y="11" width="144" height="24" rx="12" fill="#a3e635" fill-opacity="0.18"/>
+    <text x="444" y="27" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="10" fill="#a3e635">Awaiting Approval</text>
+
+    <g transform="translate(18, 52)" font-family="ui-monospace, monospace" font-size="12">
+      <text y="16" fill="#6b7280">41  // Probe inside READ ONLY tx before mutating</text>
+      <rect y="26" width="496" height="24" rx="4" fill="#ef4444" fill-opacity="0.16"/>
+      <text x="8" y="42" fill="#fca5a5">- if sql.trim_start().starts_with("SELECT") {</text>
+      <rect y="54" width="496" height="24" rx="4" fill="#22c55e" fill-opacity="0.16"/>
+      <text x="8" y="70" fill="#86efac">+ tx.execute("SET TRANSACTION READ ONLY", &amp;[]).await?;</text>
+      <rect y="82" width="496" height="24" rx="4" fill="#22c55e" fill-opacity="0.16"/>
+      <text x="8" y="98" fill="#86efac">+ match tx.query_Stream(stmt, &amp;budget).await {</text>
+      <rect y="110" width="496" height="24" rx="4" fill="#22c55e" fill-opacity="0.16"/>
+      <text x="8" y="126" fill="#86efac">+   Err(e) if e.code() == SqlState::READ_ONLY_SQL_TRANSACTION =&gt;</text>
+      <rect y="138" width="496" height="24" rx="4" fill="#22c55e" fill-opacity="0.16"/>
+      <text x="8" y="154" fill="#86efac">+     require_explicit_mutation_confirm(stmt),</text>
+      <text y="182" fill="#9ca3af">48  // Bounded rows, cells, bytes &amp; verify-full TLS</text>
+    </g>
+
+    <rect x="312" y="280" width="96" height="32" rx="8" fill="#1f2937"/>
+    <text x="360" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#d1d5db">Discard</text>
+    <rect x="418" y="280" width="96" height="32" rx="8" fill="#a3e635"/>
+    <text x="466" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#09090b">Apply Diff</text>
+  </g>
+
+  <!-- Bottom PTY Terminal & Test Runner -->
+  <g transform="translate(296, 438)">
+    <rect width="532" height="184" rx="14" fill="#090d13" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="18" y="26" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#22d3ee">xterm.js + portable-pty · Shell-Free Cargo Test Runner (60s cap)</text>
+    <g transform="translate(18, 52)" font-family="ui-monospace, monospace" font-size="12">
+      <text y="14" fill="#a3e635">$ cargo test --manifest-path src-tauri/Cargo.toml</text>
+      <text y="38" fill="#d1d5db">running 142 tests across 24 modules...</text>
+      <text y="62" fill="#86efac">test postgres::tests::blocks_cte_write_with_25006 ... ok</text>
+      <text y="86" fill="#86efac">test workspace::tests::rejects_symlink_escape ... ok</text>
+      <text y="112" fill="#a3e635" font-weight="700">test result: ok. 142 passed; 0 failed; finished in 1.84s</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: PostgreSQL Probe + BYOK AI Router -->
+  <g transform="translate(844, 94)">
+    <rect width="304" height="256" rx="14" fill="#090d13" stroke="#f97316" stroke-opacity="0.35"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#fdba74">PostgreSQL Guard (25006)</text>
+    <rect x="18" y="44" width="268" height="68" rx="8" fill="#111827"/>
+    <text x="28" y="66" font-family="ui-monospace, monospace" font-size="11" fill="#fca5a5">WITH del AS (DELETE FROM</text>
+    <text x="28" y="84" font-family="ui-monospace, monospace" font-size="11" fill="#fca5a5">orders RETURNING *) SELECT *</text>
+    <text x="28" y="102" font-family="ui-monospace, monospace" font-size="10" fill="#fb923c">→ Blocked: SQLSTATE 25006</text>
+    <text x="18" y="140" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">TLS Policy: verify-full</text>
+    <text x="18" y="162" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">Session Default: READ ONLY</text>
+    <text x="18" y="184" font-family="ui-monospace, monospace" font-size="11" fill="#a3e635">Write Confirm: Required</text>
+    <rect x="18" y="204" width="268" height="34" rx="8" fill="#f97316" fill-opacity="0.15"/>
+    <text x="152" y="225" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#fdba74">Confirm Exact Mutation</text>
+
+    <rect y="272" width="304" height="256" rx="14" fill="#090d13" stroke="#22d3ee" stroke-opacity="0.3"/>
+    <text x="18" y="300" font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#67e8f9">BYOK Multi-Provider Stream</text>
+    <g transform="translate(18, 318)" font-family="ui-monospace, monospace" font-size="11">
+      <rect width="268" height="36" rx="8" fill="#111827"/>
+      <text x="12" y="22" fill="#a3e635">● Ollama (127.0.0.1 · Offline)</text>
+      <rect y="46" width="268" height="36" rx="8" fill="#111827"/>
+      <text x="12" y="68" fill="#e5e7eb">● Anthropic / OpenAI SSE</text>
+      <rect y="92" width="268" height="36" rx="8" fill="#111827"/>
+      <text x="12" y="114" fill="#e5e7eb">● Gemini / DeepSeek Router</text>
+      <text y="156" fill="#9ca3af" font-size="10">8 bounded Rust SSE streams</text>
+      <text y="176" fill="#9ca3af" font-size="10">Per-stream AbortHandle</text>
+    </g>
+  </g>
+</svg>
