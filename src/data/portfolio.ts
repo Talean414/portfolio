@@ -133,7 +133,7 @@ export interface GitHubRepoSummary {
 }
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://josephngige.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://joseph-ngige.vercel.app";
 
 export const PROFILE = {
   name: "Joseph Ngige",
@@ -312,10 +312,10 @@ export const PROJECTS: PortfolioProject[] = [
     imageCaption:
       "System UI & architecture preview of OASIS Admin (multi-branch inventory & EU 36–41 mirror-pairing matrix) alongside the Oasis Staff Android POS.",
     github: "https://github.com/Talean414/oasis-platform",
-    live: "https://oasis-admin-woad.vercel.app",
-    liveLabel: "Admin Portal (Auth)",
+    live: "https://shopoasis.ke",
+    liveLabel: "Live Storefront (shopoasis.ke)",
     liveNote:
-      "Live Next.js 15 Oasis Admin deployment on Vercel — protected by branch staff/admin credentials in production.",
+      "Public boutique storefront live at shopoasis.ke (powered by api.shopoasis.ke) alongside the staff-authenticated Oasis Admin operations console (oasis-admin-woad.vercel.app).",
     featured: true,
     flagship: true,
     metrics: [
